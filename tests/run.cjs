@@ -1,3 +1,4 @@
+/* global __dirname */
 /**
  * Minimal test runner: runs the compiled tests in .test-out/ one by one.
  *   npm test               → offline unit tests (crypto, protocol/groups, JWT, directory)

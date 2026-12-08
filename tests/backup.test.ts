@@ -9,7 +9,11 @@ import { RELAYS } from '../src/p2p/relays';
 import type { Message } from '../src/store/types';
 
 let ok = 0, fail = 0;
-const t = (n: string, c: boolean) => { c ? ok++ : fail++; console.log(c ? 'PASS' : 'FAIL', n); };
+const t = (n: string, c: boolean) => {
+  if (c) ok++;
+  else fail++;
+  console.log(c ? 'PASS' : 'FAIL', n);
+};
 
 async function main() {
   // ---- codec

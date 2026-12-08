@@ -127,7 +127,7 @@ export default function AddFriendScreen() {
       {isEmail(q) && !searching && results.length === 0 ? (
         <Animated.View entering={FadeIn.duration(motion.popup)} style={styles.none}>
           <Text variant="16/regular" color="textMeta" align="center" accessibilityLiveRegion="polite">
-            {q === me?.email ? 'That’s your own email' : 'No Veilchat user with this email yet.\nAsk them to sign in once, or share your invite link (More → Invite Friends).'}
+            {q === me?.email ? 'That’s your own email' : 'No Veilchat user with this email yet.\nNew accounts show up in search about an hour after they first sign in. Or share your invite link (More → Invite Friends).'}
           </Text>
         </Animated.View>
       ) : null}

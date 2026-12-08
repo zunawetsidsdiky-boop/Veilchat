@@ -5,6 +5,13 @@
  *   content = { v: 1, peer: <Ed25519 hex>, name, proof: <Firebase ID token> }
  *   author  = secp256k1 key derived from the identity secret (HKDF) → re-publishing replaces.
  *
+ * The proof is published only AFTER the token has expired (created_at ≥ exp). A Firebase ID token is a
+ * bearer credential for its hour of life (it would open the owner's Firestore backup), so a live one
+ * must never reach a public relay. Expired tokens still carry Google's signature, which is all a
+ * reader needs to check the email claim. Consequence: a brand-new account becomes findable by email
+ * about an hour after it signs in (invite links work immediately). Listings from We-chat ≤ 1.4.3
+ * (created within the token's first hour) are still accepted so older clients stay discoverable.
+ *
  * A listing is accepted only if `proof` is a Google-signed Firebase ID token for OUR project whose
  * `email` equals the searched address. Firebase allows one account per address, so the token proves
  * the lister owns that account. `email_verified` (Google accounts, or password accounts after the
@@ -28,8 +35,12 @@ import { RELAYS } from '@/p2p/relays';
 const KIND_APP_DATA = 30078;
 const JWKS_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 const LOOKUP_WAIT_MS = 4000;
-/** listing must be published within the token's validity window (Firebase tokens live 1 h) */
+/** legacy (≤ 1.4.3) listings: published within the token's first hour of life */
 const PROOF_WINDOW_S = 3600;
+/** current listings: published after expiry, within this many seconds of it */
+export const EXPIRED_PROOF_WINDOW_S = 14 * 24 * 3600;
+/** clock-skew allowance */
+const SKEW_S = 60;
 
 export type DirectoryHit = { peerId: string; name: string; email: string; verified: boolean };
 
@@ -51,13 +62,15 @@ async function googleKeys(): Promise<Jwk[]> {
 export function proofStatus(claims: Record<string, unknown> | null, email: string, createdAt: number): { verified: boolean } | null {
   if (!claims || !firebaseConfigured()) return null;
   const iat = typeof claims.iat === 'number' ? claims.iat : 0;
+  const exp = typeof claims.exp === 'number' ? claims.exp : 0;
+  const legacy = iat > 0 && createdAt >= iat - SKEW_S && createdAt <= iat + PROOF_WINDOW_S;
+  const expired = exp > 0 && createdAt >= exp && createdAt <= exp + EXPIRED_PROOF_WINDOW_S;
   const ok =
     claims.iss === `https://securetoken.google.com/${firebaseConfig.projectId}` &&
     claims.aud === firebaseConfig.projectId &&
     typeof claims.email === 'string' &&
     normalizeEmail(claims.email) === normalizeEmail(email) &&
-    createdAt >= iat - 60 &&
-    createdAt <= iat + PROOF_WINDOW_S;
+    (legacy || expired);
   return ok ? { verified: claims.email_verified === true } : null;
 }
 
@@ -94,8 +107,32 @@ export async function lookupEmail(address: string): Promise<DirectoryHit[]> {
   }
 }
 
-/** Publish our listing. Only call with a real, fresh Firebase ID token for `email`. */
+/** Unverified read of a JWT's payload (only used on our OWN token to learn exp / email_verified). */
+export function peekClaims(token: string): { exp: number; iat: number; email_verified?: boolean } | null {
+  try {
+    const p = token.split('.')[1] ?? '';
+    const json = JSON.parse(atob(p.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((p.length + 3) % 4))) as Record<string, unknown>;
+    if (typeof json.exp !== 'number' || typeof json.iat !== 'number') return null;
+    return { exp: json.exp, iat: json.iat, email_verified: json.email_verified === true };
+  } catch {
+    return null;
+  }
+}
+
+/** Seconds until `token` may be published (0 = now), or null if it is too old to publish at all. */
+export function publishableIn(token: string, nowS = Math.floor(Date.now() / 1000)): number | null {
+  const c = peekClaims(token);
+  if (!c) return null;
+  if (nowS > c.exp + EXPIRED_PROOF_WINDOW_S - 300) return null;
+  return Math.max(0, c.exp + SKEW_S - nowS);
+}
+
+/**
+ * Publish our listing. `idToken` MUST already be expired (see publishableIn) — this refuses live
+ * tokens so a bearer credential can never be posted to public relays by mistake.
+ */
 export async function publishListing(secretHex: string, peerId: string, name: string, email: string, idToken: string): Promise<boolean> {
+  if (publishableIn(idToken) !== 0) return false;
   const sk = hkdf(sha256, hexToBytes(secretHex), undefined, utf8ToBytes('echat/v1/nostr-directory'), 32);
   const ev = finalizeEvent(
     {

@@ -4,7 +4,11 @@ const A = keysFromSecretHex(bytesToHex(randomBytes(32)));
 const B = keysFromSecretHex(bytesToHex(randomBytes(32)));
 const C = keysFromSecretHex(bytesToHex(randomBytes(32)));
 const hex = (u: Uint8Array) => bytesToHex(u);
-let ok = 0, fail = 0; const t = (n: string, c: boolean) => { c ? ok++ : fail++; console.log(c ? 'PASS' : 'FAIL', n); };
+let ok = 0, fail = 0; const t = (n: string, c: boolean) => {
+  if (c) ok++;
+  else fail++;
+  console.log(c ? 'PASS' : 'FAIL', n);
+};
 const env = seal(A, hex(B.edPublic), { t: 'msg', text: 'hi 👋' });
 const o = open(B, env);
 t('B opens A→B', !!o && o.from === hex(A.edPublic) && (o.payload as {text:string}).text === 'hi 👋');

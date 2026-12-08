@@ -4,7 +4,11 @@ import { hashPin } from '../src/auth/lockHash';
 import { maskBirthday, parseBirthday, formatBirthday } from '../src/utils/date';
 
 let ok = 0, fail = 0;
-const t = (n: string, c: boolean) => { c ? ok++ : fail++; console.log(c ? 'PASS' : 'FAIL', n); };
+const t = (n: string, c: boolean) => {
+  if (c) ok++;
+  else fail++;
+  console.log(c ? 'PASS' : 'FAIL', n);
+};
 const pid = (c: string) => c.repeat(64);
 const gid = 'ab'.repeat(16);
 const group = (members: { id: string; name: string }[], admin = members[0]!.id) => ({ t: 'group', g: gid, name: 'Team', admin, members, v: 1 });

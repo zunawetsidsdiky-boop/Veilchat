@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.1
+- **Security fix: the email directory no longer publishes a live sign-in token.** The app holds the Firebase ID
+  token on the device and publishes it only after it has expired, so a listing can't be used to access the
+  account or its Firestore backup. New accounts become findable by email about an hour after their first
+  sign-in; the search screens say so, and invite links work immediately.
+- Privacy policy updated to match.
+- Tests for the new proof rules; lint is now warning-free (including tests).
+
 ## 1.5.0
 - **Renamed to Veilchat.** The second interface is now **Veilgram** ("Switch to Veilgram" / "Switch to Veilchat").
 - New Android package ID `com.veilchat.app`. It installs as a separate app from We-chat (`com.echat.p2p`);

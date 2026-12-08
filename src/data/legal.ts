@@ -30,7 +30,7 @@ export const PRIVACY: string[] = [
   '## Account data',
   'Firebase Authentication stores your email address, a password hash (or your Google account link) and sign-in timestamps so you can log in.',
   '## Directory listing',
-  'After you sign in, the app publishes a listing to public Nostr relays so friends can find you by exact email. The listing contains a hash of your email address, your display name, your public key and a Firebase sign-in token that proves you own the address. That token is readable by anyone who fetches the listing and contains your email address and account ID; it expires after one hour. Nobody can list your email without proving they own it.',
+  'After you sign in, the app publishes a listing to public Nostr relays so friends can find you by exact email. The listing contains a hash of your email address, your display name, your public key and a Firebase sign-in token that proves you own the address. The token is only published after it has expired (about an hour after you sign in), so it can no longer be used to access your account, but anyone who fetches the listing can read the email address and account ID inside it. Because of this delay, a new account becomes findable by email about an hour after its first sign-in.',
   '## Backup',
   'Chat backup stores your friends, groups, identity keys, message history and profile in two places. On public Nostr relays it is encrypted with a key derived from your password, so the relays cannot read it. In Firebase Cloud Firestore (when enabled) it is encrypted with a random key stored alongside it: other users cannot read it, but it is not end-to-end encrypted against whoever operates the Firebase project.',
   '## Online status',

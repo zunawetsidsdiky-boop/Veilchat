@@ -66,16 +66,20 @@ the OS biometric prompt (`expo-local-authentication`, no biometric data reaches 
 start, and per chat for **Protected Chat** (once per session).
 
 ## Friend adding
-1. **Invite link** `echat://add/<peerId>?n=<name>` — web build: `https://<site>/add/<peerId>?n=<name>` (or paste the link / peer ID into Add Friend). Opened before sign-in, it is kept and applied right after login.
+1. **Invite link** `veilchat://add/<peerId>?n=<name>` (legacy `echat://` still accepted) — web build: `https://<site>/add/<peerId>?n=<name>` (or paste the link / peer ID into Add Friend). Opened before sign-in, it is kept and applied right after login.
 2. **Email** (`src/p2p/directory.ts`): NIP-78 listing `d = echat/v1/email/sha256("echat/v1/email|" + lower(email))` →
    `{peer, name, proof}` where `proof` is a Google-signed **Firebase ID token**, verified client-side
    (RS256, `src/p2p/jwt.ts`) for our project with matching `email` (Firebase allows one account per
    address, so the token proves the lister owns that account). `email_verified` (Google accounts, or
    password accounts after opening the emailed link) is shown: unverified hits are labelled
    "Unverified", and if any verified listing exists for an address, unverified ones are dropped.
-   Re-published on sign-in, on every app start and every 10 minutes (upgrades to verified). Exact full-address match only
-   (prefix search would need a server). Known limitation: a leaked token could be replayed by another key
-   inside its 1-hour window → both listings shown. Tests: `tests/directory.test.ts`.
+   **Since 1.5.1 the proof is published only after the token has expired** (`created_at ≥ exp`, accepted up to
+   14 days after `exp`), so no live bearer token ever reaches a relay. The app holds a fresh token on the device
+   (`echat.directory.heldProof`), publishes it once expired, then holds the next one. Listings from ≤ 1.4.3
+   (`iat − 60 ≤ created_at ≤ iat + 3600`) are still accepted. A new account is therefore findable about an hour
+   after its first sign-in. Checked on sign-in, on every app start and every 10 minutes. Exact full-address match
+   only (prefix search would need a server). Known limitation: the proof isn't bound to the listing key, so a
+   copied proof can be replayed by another key → both listings shown. Tests: `tests/directory.test.ts`.
 
 ## Sign-in (since 1.1.0)
 Firebase Authentication — **Email/Password** (verification link, password reset) and **Google**

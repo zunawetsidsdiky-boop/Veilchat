@@ -44,17 +44,24 @@ This is an **authenticated sealed-box** design (similar in spirit to libsodium's
 
 ## Known issues
 
-1. **Email directory publishes a Firebase ID token.** To prove ownership of an email address, the directory
-   listing (`src/p2p/directory.ts`) includes the user's Firebase ID token in plain JSON on public relays.
-   That token **contains the email address and Firebase UID in readable form**. It is also a **bearer
-   credential, valid for up to one hour** after publishing. The hashed `d` tag therefore doesn't hide the email
-   from anyone who fetches the listing. And while the token is valid, someone who grabs it could call Firebase
-   APIs as that user, for example to read that user's Firestore backup (see 2).
-   *Planned fix:* replace the raw token with a proof that isn't a credential, or drop email discovery in favour of
-   invite links.
+1. **Email directory proof (live-token leak fixed in 1.5.1).** To prove ownership of an email address, the
+   directory listing (`src/p2p/directory.ts`) includes a Google-signed Firebase ID token. Up to 1.5.0 that
+   token was published while still valid, so for up to an hour anyone could use it as a bearer credential
+   (for example to read the user's Firestore backup). **Since 1.5.1 the app holds each token on the device
+   and publishes it only after it has expired**, and `publishListing` refuses live tokens. Readers accept
+   proofs published after expiry (within 14 days), and still accept old listings from We-chat ≤ 1.4.3.
+   What remains:
+   - The expired token still **contains the email address and Firebase UID in readable form**, so the hashed
+     `d` tag doesn't hide the email from anyone who fetches the listing.
+   - A brand-new account becomes findable by email about an hour after its first sign-in (invite links
+     work immediately).
+   - **Proof replay:** the proof isn't bound to the listing's key, so someone who copies a published proof
+     can publish a second listing for that email pointing to their own key; searchers then see both entries.
+     Binding the proof to the key needs a server (for example a Cloud Function issuing custom claims).
+     Prefer invite links, or confirm a new contact out of band.
 2. **Firestore backup isn't end-to-end encrypted.** The cloud copy is encrypted with a random key stored in the
    same Firestore document, protected only by security rules (`request.auth.uid == uid`). Whoever operates
-   the Firebase project, or anyone holding a valid ID token for the user (see 1), can decrypt it. It
+   the Firebase project, or anyone holding a valid ID token for the user, can decrypt it. (Before 1.5.1 such a token could be taken from the directory; see 1.) It
    includes the identity secret key. The **relay backup** is end-to-end: its key is
    `scrypt(password, "echat/v1/backup|" + uid, N=2^14, r=8, p=1)`.
    *Mitigation today:* leave Firestore disabled. The app then uses only the relay backup.

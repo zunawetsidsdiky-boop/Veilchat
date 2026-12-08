@@ -3,7 +3,7 @@ process.env.EXPO_PUBLIC_FIREBASE_API_KEY = 'test-key';
 process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID = 'test-project';
 
 async function main() {
-  const { proofValid, proofStatus, emailTag } = await import('../src/p2p/directory');
+  const { proofValid, proofStatus, emailTag, publishableIn, EXPIRED_PROOF_WINDOW_S } = await import('../src/p2p/directory');
   const { parseInvite, inviteLink } = await import('../src/p2p/invite');
   let fail = 0;
   const t = (n: string, c: boolean) => {
@@ -24,6 +24,21 @@ async function main() {
   t('verified listing marked verified', proofStatus(base, 'john.lennon@example.com', iat + 10)?.verified === true);
   t('unverified for another address still rejected', proofStatus({ ...base, email_verified: false }, 'paul@example.com', iat + 10) === null);
   t('unverified stale proof still rejected', proofStatus({ ...base, email_verified: false }, 'john.lennon@example.com', iat + 3700) === null);
+  // 1.5.0: proofs are published only after the token expired
+  const exp = iat + 3600;
+  const withExp = { ...base, exp };
+  t('expired-token listing accepted', proofValid(withExp, 'john.lennon@example.com', exp + 120));
+  t('expired-token listing accepted at the window edge', proofValid(withExp, 'john.lennon@example.com', exp + EXPIRED_PROOF_WINDOW_S));
+  t('expired-token listing rejected past the window', !proofValid(withExp, 'john.lennon@example.com', exp + EXPIRED_PROOF_WINDOW_S + 1));
+  t('expired-token listing for another address rejected', !proofValid(withExp, 'paul@example.com', exp + 120));
+  t('gap between legacy and expired windows is not special', proofValid(withExp, 'john.lennon@example.com', exp));
+  const jwt = (claims: object) => `e30.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.sig`;
+  const now = 1_900_000_000;
+  t('live token is not publishable yet', (publishableIn(jwt({ iat: now - 60, exp: now + 3540 }), now) ?? 0) > 3500);
+  t('just-expired token waits for the skew margin', publishableIn(jwt({ iat: now - 3600, exp: now }), now) === 60);
+  t('expired token is publishable', publishableIn(jwt({ iat: now - 4000, exp: now - 400 }), now) === 0);
+  t('too-old token is never publishable', publishableIn(jwt({ iat: now - 30 * 86400, exp: now - 30 * 86400 + 3600 }), now) === null);
+  t('garbage token is never publishable', publishableIn('not-a-jwt', now) === null);
   const { keysFromSecretHex } = await import('../src/p2p/crypto');
   const pk = Buffer.from(keysFromSecretHex('11'.repeat(32)).edPublic).toString('hex');
   t('invite: legacy echat:// link', parseInvite(`echat://add/${pk}?n=Ann%20B`)?.name === 'Ann B');
