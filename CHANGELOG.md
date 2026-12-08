@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.0
+- **Renamed to Veilchat.** The second interface is now **Veilgram** ("Switch to Veilgram" / "Switch to Veilchat").
+- New Android package ID `com.veilchat.app`. It installs as a separate app from We-chat (`com.echat.p2p`);
+  sign in again and restore from backup. The signing key is unchanged.
+- New launcher icon (the chat-bubble mark) replacing the Expo template icon; removed unused template images
+  and the old "E-Chat" wordmark images.
+- Invite links are now `veilchat://add/…`; old `echat://add/…` links still open the app.
+- Protocol labels (`echat/v1/…`) are unchanged, so identities, backups and directory listings stay compatible.
+
 ## 1.4.3
 - Online / offline status in both interfaces: heartbeat presence over ephemeral relay events, "online" / "last seen …" text, green avatar dot, privacy switch ("Show Online Status" / "Last Seen & Online").
 - UI fixes: empty states, dark-mode soft buttons, toggle rows without chevrons, duplicate Cancel in We-gram New Message, PIN shake on wrong PIN, calmer entrances.

@@ -418,7 +418,7 @@ export default function InfoScreen() {
                   icon="Outline_DangerCircle"
                   label="Report"
                   danger
-                  onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Report We-chat user ${chat.peerId}`)}`)}
+                  onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Report Veilchat user ${chat.peerId}`)}`)}
                 />
               ) : null}
               <SettingRow i={13} icon="Outline_ForbiddenCircle" label={chat.blocked ? 'Unblock' : 'Block'} danger onPress={() => patchChat(chat.id, { blocked: !chat.blocked })} />

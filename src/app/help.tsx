@@ -146,7 +146,7 @@ function ContactButtons() {
   return (
     <Animated.View entering={FadeIn.duration(motion.screen)} style={[styles.fabs, { bottom: H.fabBottom + bottom }]}>
       {SUPPORT_EMAIL ? (
-        <Pressable accessibilityLabel="Email support" haptic feedback="chip" onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=We-chat%20help`)} style={[styles.fab, { backgroundColor: colors.accent }]}>
+        <Pressable accessibilityLabel="Email support" haptic feedback="chip" onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Veilchat%20help`)} style={[styles.fab, { backgroundColor: colors.accent }]}>
           <Icon name="Bold_Letter" size={metrics.buttonMd.icon} color={colors.onPrimary} />
         </Pressable>
       ) : null}

@@ -1,7 +1,7 @@
 /**
- * We-gram local state: chat-list organisation (pin / archive / mark unread), Saved Messages and
- * Appearance. Chats, contacts and messages themselves are the shared We-chat stores — switching
- * between We-chat and We-gram never copies or loses data.
+ * Veilgram local state: chat-list organisation (pin / archive / mark unread), Saved Messages and
+ * Appearance. Chats, contacts and messages themselves are the shared Veilchat stores — switching
+ * between Veilchat and Veilgram never copies or loses data.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';

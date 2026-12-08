@@ -19,5 +19,5 @@ CI runs the same three commands.
 - **Never commit secrets:** no `.env`, `google-services.json`, keystores or passwords. `.gitignore` covers them; double-check `git status`.
 - Protocol or crypto changes: update [docs/PROTOCOL.md](docs/PROTOCOL.md) and [SECURITY.md](SECURITY.md), and keep old payloads parseable (old clients exist).
 - Animations: use the shared kit in `src/motion/kit.tsx` (shared values). Don't put Reanimated layout `entering` animations on list rows.
-- Keep both interfaces (We-chat and We-gram) working. They share stores and the engine.
+- Keep both interfaces (Veilchat and Veilgram) working. They share stores and the engine.
 - Security issues: report them privately, see [SECURITY.md](SECURITY.md).

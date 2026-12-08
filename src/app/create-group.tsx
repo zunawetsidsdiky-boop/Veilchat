@@ -54,7 +54,7 @@ export default function CreateGroupScreen() {
     const id = (await engineReady()) ? await createGroup(name, members) : null;
     setBusy(false);
     if (id) router.replace(chatHref(id));
-    else notice('Couldn’t create the group', 'We-chat is still connecting. Check your internet connection and try again.');
+    else notice('Couldn’t create the group', 'Veilchat is still connecting. Check your internet connection and try again.');
   };
 
   return (

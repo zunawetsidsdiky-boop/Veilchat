@@ -1,5 +1,5 @@
 /**
- * We-gram conversation (Figma "Telegram Chat"): nav bar with name + presence and avatar, doodle
+ * Veilgram conversation (Figma "Telegram Chat"): nav bar with name + presence and avatar, doodle
  * wallpaper, Telegram bubbles, date pills, long-press menu (Reply · Copy · Save · Retry · Delete),
  * scroll-to-bottom button, Telegram input bar. "saved" = Saved Messages (local notes to self).
  */

@@ -1,5 +1,5 @@
 /**
- * We-gram building blocks (Telegram iOS look from the Figma frames): nav bar, search field, grouped
+ * Veilgram building blocks (Telegram iOS look from the Figma frames): nav bar, search field, grouped
  * sections + rows with coloured icon tiles, iOS switch, gradient avatars, badges.
  */
 import { Image } from 'expo-image';
@@ -19,7 +19,7 @@ import { avatarGradient, F, useWg, type WgColors } from '@/wegram/theme';
 
 export const HAIR = StyleSheet.hairlineWidth;
 
-/** status-bar space above a We-gram nav bar (web preview: the device frame's 44 pt status bar) */
+/** status-bar space above a Veilgram nav bar (web preview: the device frame's 44 pt status bar) */
 export function useTopInset() {
   const insets = useSafeAreaInsets();
   return Platform.OS === 'web' ? Math.max(insets.top, 44) : insets.top;

@@ -59,7 +59,7 @@ export default function PinScreen() {
     } else router.replace(chatsHome());
   }, [mode, chatId]);
   const tryBiometric = useCallback(async () => {
-    if (await authenticateBiometric(mode === 'chat' ? 'Unlock this chat' : 'Unlock We-chat')) unlock();
+    if (await authenticateBiometric(mode === 'chat' ? 'Unlock this chat' : 'Unlock Veilchat')) unlock();
   }, [unlock, mode]);
   useEffect(() => {
     if (biometric) void tryBiometric();
@@ -158,7 +158,7 @@ export default function PinScreen() {
       </View>
       <SuccessModal
         visible={success}
-        detail="Your PIN is set. You’ll need it to open We-chat."
+        detail="Your PIN is set. You’ll need it to open Veilchat."
         onDone={() => {
           setSuccess(false);
           goBack();

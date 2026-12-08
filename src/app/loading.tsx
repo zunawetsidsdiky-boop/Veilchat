@@ -81,7 +81,7 @@ export default function LoadingScreen() {
           style={styles.fill}
           onPress={next}
           accessibilityRole="button"
-          accessibilityLabel={stage < STAGE_MS.length - 1 ? 'We-chat is starting. Double tap to skip' : 'Open We-chat'}>
+          accessibilityLabel={stage < STAGE_MS.length - 1 ? 'Veilchat is starting. Double tap to skip' : 'Open Veilchat'}>
           {on(0) ? (
             <Animated.View key="logo" exiting={fadeOut} style={styles.fill} pointerEvents="none">
               <LogoStage />

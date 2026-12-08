@@ -31,7 +31,7 @@ export default function AboutScreen() {
         </Rise>
         <Animated.View entering={FadeInDown.delay(motion.stagger * 3).duration(motion.bubble)} style={styles.title}>
           <Text variant="40/semiBold" color="aboutTitle" align="center" accessibilityRole="header">
-            We-chat
+            Veilchat
           </Text>
           <Text variant="18/medium" color="aboutTitle" align="center" style={styles.version}>
             Version {VERSION}
@@ -45,7 +45,7 @@ export default function AboutScreen() {
             Peer-to-peer · end-to-end encrypted
           </Text>
           <Text variant="credits" color="credits" align="center">
-            Copyright © 2026 <Text variant="creditsStrong" color="credits">We-chat</Text>.
+            Copyright © 2026 <Text variant="creditsStrong" color="credits">Veilchat</Text>.
           </Text>
           <Text variant="credits" color="credits" align="center">
             All rights reserved.

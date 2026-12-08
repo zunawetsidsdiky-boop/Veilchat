@@ -23,7 +23,7 @@ export const FAQ: Faq[] = [
     q: 'How do I add a friend?',
     intro: 'Two ways:',
     steps: [
-      'By email: tap "+" → Add Friend and type your friend’s full email address. They must have signed in to We-chat at least once.',
+      'By email: tap "+" → Add Friend and type your friend’s full email address. They must have signed in to Veilchat at least once.',
       'By invite link: open More → Invite Friends and send your link. When your friend opens it, you appear in their chats.',
       'Friends whose email is not verified yet are marked "Unverified".',
     ],
@@ -33,7 +33,7 @@ export const FAQ: Faq[] = [
     q: 'Can I try chatting without a second phone?',
     intro: 'Yes — use two browser windows on a computer:',
     steps: [
-      'Window 1: open the We-chat web link and register account A.',
+      'Window 1: open the Veilchat web link and register account A.',
       'Window 2: open a private/incognito window (Ctrl+Shift+N), open the same link and register account B with a different email.',
       'In window 1 go to More → Invite Friends and copy the link shown at the bottom.',
       'Paste that link into the address bar of window 2. Account A opens as a chat. Send a message.',
@@ -77,14 +77,14 @@ export const FAQ: Faq[] = [
   {
     topic: 'Account',
     q: 'How do I lock the app with a PIN or my fingerprint?',
-    steps: ['Open More → Security.', 'Turn on PIN Security and choose a 4-digit PIN, and/or turn on Face Recognition or Fingerprint Security.', 'Next time you open We-chat it asks for your PIN or biometrics.'],
+    steps: ['Open More → Security.', 'Turn on PIN Security and choose a 4-digit PIN, and/or turn on Face Recognition or Fingerprint Security.', 'Next time you open Veilchat it asks for your PIN or biometrics.'],
   },
   {
     topic: 'Chats',
     q: 'How do I add a friend?',
     steps: [
       'Tap "+" at the top of the Chats tab and choose Add Friend.',
-      'Type your friend’s exact email address. Verified We-chat users appear in the list.',
+      'Type your friend’s exact email address. Verified Veilchat users appear in the list.',
       'Or share your invite link from More → Invite Friends — anyone who opens it can chat with you.',
     ],
   },

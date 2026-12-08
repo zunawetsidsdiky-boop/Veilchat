@@ -1,4 +1,8 @@
-# E-Chat P2P protocol (v1)
+# Veilchat P2P protocol (v1)
+
+> The wire strings below still start with `echat/v1/…`. That is intentional: they are protocol
+> constants from before the rename, and changing them would break compatibility with existing
+> identities, backups and directory listings.
 
 No owned server. Messages travel as end-to-end-encrypted envelopes over public Nostr relays
 (`src/p2p/relays.ts`). Firebase is used only for sign-in (and an optional encrypted backup) — never for messages.

@@ -11,7 +11,7 @@ export async function shareInvite(): Promise<void> {
   if (!me) return;
   const link = inviteLink(me.publicKey, me.displayName);
   try {
-    await Share.share({ message: `Chat with me on We-gram (end-to-end encrypted): ${link}` });
+    await Share.share({ message: `Chat with me on Veilgram (end-to-end encrypted): ${link}` });
   } catch {
     await Clipboard.setStringAsync(link);
     notice('Invite link copied', 'Paste it in any app to invite a friend.');

@@ -60,7 +60,7 @@ export default function InviteScreen() {
   const me = useIdentity((s) => s.identity);
   const [note, setNote] = useState<string | null>(null);
   const link = me ? inviteLink(me.publicKey, me.displayName) : '';
-  const text = 'Chat with me on We-chat (end-to-end encrypted):';
+  const text = 'Chat with me on Veilchat (end-to-end encrypted):';
 
   const flash = (msg: string) => {
     setNote(msg);

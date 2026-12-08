@@ -2,7 +2,7 @@
  * NOT USED since 2026-11-26 (Firebase SMS needs the paid Blaze plan; sign-in is Email/Password + Google,
  * see account.ts). Kept for a possible return of phone sign-in.
  *
- * Real SMS phone verification via Firebase Phone Auth (your Firebase project). We-chat never
+ * Real SMS phone verification via Firebase Phone Auth (your Firebase project). Veilchat never
  * accepts a code it did not get from Firebase. Native: @react-native-firebase/auth
  * (Play Integrity, SMS auto-retrieval). Web preview: firebase/auth with invisible reCAPTCHA.
  * Without config the app registers the number as UNVERIFIED (never listed in the phone directory).

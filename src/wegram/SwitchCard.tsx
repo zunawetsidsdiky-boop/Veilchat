@@ -1,7 +1,7 @@
 /**
  * The two interface-switch buttons:
- *  - We-chat Settings: "Switch to We-gram" (Telegram-blue gradient card)
- *  - We-gram Settings: "Switch to We-chat" (grouped cell with the We-chat mark)
+ *  - Veilchat Settings: "Switch to Veilgram" (Telegram-blue gradient card)
+ *  - Veilgram Settings: "Switch to Veilchat" (grouped cell with the Veilchat mark)
  * Press = a gentle scale + the mark nudges toward the arrow. No opacity dimming on the gradient (that
  * flickered on Android), shadow lives on an outer wrapper so the rounded clip never cuts it.
  */
@@ -39,7 +39,7 @@ export function SwitchToWegramCard() {
       <Animated.View style={[styles.shadow, a.card]}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Switch to We-gram"
+          accessibilityLabel="Switch to Veilgram"
           accessibilityHint="Opens the Telegram-style interface with the same chats"
           onPressIn={a.on}
           onPressOut={a.off}
@@ -54,7 +54,7 @@ export function SwitchToWegramCard() {
               <WgMark size={44} />
             </Animated.View>
             <View style={styles.text}>
-              <Text style={styles.title}>Switch to We-gram</Text>
+              <Text style={styles.title}>Switch to Veilgram</Text>
               <Text style={styles.sub} numberOfLines={2}>
                 Telegram-style look · same account and chats
               </Text>
@@ -76,8 +76,8 @@ export function SwitchToWechatCard() {
     <Animated.View style={[styles.wgOuter, a.card]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Switch to We-chat"
-        accessibilityHint="Opens the classic We-chat interface with the same chats"
+        accessibilityLabel="Switch to Veilchat"
+        accessibilityHint="Opens the classic Veilchat interface with the same chats"
         onPressIn={a.on}
         onPressOut={a.off}
         onPress={() => {
@@ -90,7 +90,7 @@ export function SwitchToWechatCard() {
           <Icon name="Brand_LogoMark" size={28} original />
         </Animated.View>
         <View style={styles.text}>
-          <Text style={[styles.wgTitle, { color: c.text }]}>Switch to We-chat</Text>
+          <Text style={[styles.wgTitle, { color: c.text }]}>Switch to Veilchat</Text>
           <Text style={[styles.wgSub, { color: c.textSecondary }]} numberOfLines={1}>
             Classic look · same account and chats
           </Text>

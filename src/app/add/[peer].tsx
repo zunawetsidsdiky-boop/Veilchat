@@ -15,7 +15,7 @@ import { layoutStyles } from '@/theme/layoutStyles';
 import { metrics } from '@/theme/metrics';
 import { chatsHome, chatHref } from '@/wegram/mode';
 
-/** Invite link target: echat://add/<peerId>?n=<name>  (web: /add/<peerId>?n=<name>). */
+/** Invite link target: veilchat://add/<peerId>?n=<name>  (web: /add/<peerId>?n=<name>). */
 export default function AddFromLink() {
   const { peer, n } = useLocalSearchParams<{ peer: string; n?: string }>();
   const signedIn = useSettings((s) => s.signedIn);

@@ -8,7 +8,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 
 export default function TabsLayout() {
   const { colors } = useTheme();
-  // Back / a stale link into We-chat while We-gram is the chosen interface → stay in We-gram
+  // Back / a stale link into Veilchat while Veilgram is the chosen interface → stay in Veilgram
   const mode = useSettings((s) => s.appMode);
   const hydrated = useSettingsHydrated();
   if (hydrated && mode === 'wegram') return <Redirect href="/wegram/chats" />;

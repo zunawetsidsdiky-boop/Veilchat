@@ -87,9 +87,9 @@ export function TabHeader({ query = '', setQuery, searchLabel = 'Search' }: { qu
         ) : (
           <Animated.View key="title" entering={FadeIn.duration(motion.popup)} style={styles.titleRow}>
             <Rise dx={-8} dy={0} style={styles.logo} testID="wechat-wordmark">
-              <View accessible accessibilityRole="header" accessibilityLabel="We-chat" style={styles.logoRow}>
+              <View accessible accessibilityRole="header" accessibilityLabel="Veilchat" style={styles.logoRow}>
                 <Icon name="Brand_LogoMark" size={30} original />
-                <Text variant="20/bold" style={styles.logoText}>We-chat</Text>
+                <Text variant="20/bold" style={styles.logoText}>Veilchat</Text>
               </View>
             </Rise>
             <Pressable accessibilityLabel={searchLabel} onPress={() => setMode('search')} hitSlop={10} style={styles.search}>

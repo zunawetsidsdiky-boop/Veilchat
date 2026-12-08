@@ -1,5 +1,5 @@
 /**
- * Hand-over between We-chat and We-gram (Settings → "Switch to We-gram" / "Switch to We-chat").
+ * Hand-over between Veilchat and Veilgram (Settings → "Switch to Veilgram" / "Switch to Veilchat").
  * Saves the choice (the app reopens in it), shows the target mark for a moment, then opens the target
  * chat list. Layout is fixed from the first frame (no jump) and every animation is a shared value
  * (no layout `entering`, which flashed / started off-centre). Back is ignored while switching.
@@ -60,7 +60,7 @@ export default function SwitchScreen() {
   const barStyle = useAnimatedStyle(() => ({ opacity: out.value, transform: [{ translateX: (bar.value - 1) * barW }] }));
 
   const bg = wg ? (dark ? '#000000' : '#FFFFFF') : dark ? '#292929' : '#FFFFFF';
-  const title = wg ? 'We-gram' : 'We-chat';
+  const title = wg ? 'Veilgram' : 'Veilchat';
   const sub = wg ? 'Same chats. Telegram-style look.' : 'Welcome back to the classic look.';
   return (
     <View style={[styles.root, { backgroundColor: bg }]} accessibilityLiveRegion="polite" accessibilityLabel={`Switching to ${title}`} testID="switch-screen">

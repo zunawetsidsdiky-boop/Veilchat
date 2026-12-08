@@ -1,5 +1,5 @@
 /**
- * We-gram glyphs — thin iOS-style line icons on a 24 grid (Telegram look). Strokes use the given colour;
+ * Veilgram glyphs — thin iOS-style line icons on a 24 grid (Telegram look). Strokes use the given colour;
  * parts marked `f` are filled.
  */
 import { memo } from 'react';

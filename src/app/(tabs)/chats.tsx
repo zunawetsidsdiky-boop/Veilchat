@@ -71,7 +71,7 @@ export default function ChatsScreen() {
     if (!me) return;
     const link = inviteLink(me.publicKey, me.displayName);
     try {
-      await Share.share({ message: `Chat with me on We-chat (end-to-end encrypted): ${link}` });
+      await Share.share({ message: `Chat with me on Veilchat (end-to-end encrypted): ${link}` });
     } catch {
       // Share sheet unavailable or denied (e.g. desktop browser) → copy the link instead.
       await Clipboard.setStringAsync(link);

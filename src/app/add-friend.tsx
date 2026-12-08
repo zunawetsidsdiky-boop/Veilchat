@@ -62,7 +62,7 @@ export default function AddFriendScreen() {
       if (!alive) return;
       const list = hits.filter((h) => h.peerId !== me?.publicKey).map((h) => ({ ...h, known: chats.some((c) => c.id === h.peerId) }));
       setAnswer({ q, hits: list });
-      AccessibilityInfo.announceForAccessibility(list.length ? `${list.length} result${list.length > 1 ? 's' : ''}` : 'No We-chat user found for this email');
+      AccessibilityInfo.announceForAccessibility(list.length ? `${list.length} result${list.length > 1 ? 's' : ''}` : 'No Veilchat user found for this email');
     });
     return () => {
       alive = false;
@@ -127,7 +127,7 @@ export default function AddFriendScreen() {
       {isEmail(q) && !searching && results.length === 0 ? (
         <Animated.View entering={FadeIn.duration(motion.popup)} style={styles.none}>
           <Text variant="16/regular" color="textMeta" align="center" accessibilityLiveRegion="polite">
-            {q === me?.email ? 'That’s your own email' : 'No We-chat user with this email yet.\nAsk them to sign in once, or share your invite link (More → Invite Friends).'}
+            {q === me?.email ? 'That’s your own email' : 'No Veilchat user with this email yet.\nAsk them to sign in once, or share your invite link (More → Invite Friends).'}
           </Text>
         </Animated.View>
       ) : null}

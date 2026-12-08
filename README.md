@@ -1,23 +1,25 @@
-# We-chat: an experimental serverless P2P messenger
+# Veilchat: an experimental serverless P2P messenger
+
+> Formerly **We-chat** (up to v1.4.3). Renamed in v1.5.0 to avoid confusion with Tencent's WeChat.
 
 > **⚠️ Status: experimental, not audited.**
 > This is a technical demonstration and learning project. It has had **no independent security review**,
 > it has **no forward secrecy**, and message delivery depends on free public relays that guarantee nothing.
 > **Do not use it for anything sensitive.** It is not a WhatsApp, Signal, or Telegram replacement.
 
-We-chat is a React Native (Expo) messenger with **no app server**. Each user's identity is a key pair
+Veilchat is a React Native (Expo) messenger with **no app server**. Each user's identity is a key pair
 generated on the device. Messages are encrypted on the phone and carried as opaque envelopes over public
 [Nostr](https://nostr.com) relays, which also act as the offline queue. Firebase handles only sign-in and an
 optional backup. It never sees messages.
 
-The app has two interfaces over the same account and data: the default **We-chat** look and **We-gram**, a
+The app has two interfaces over the same account and data: the default **Veilchat** look and **Veilgram**, a
 Telegram-inspired look you can switch to in Settings and switch back from.
 
 <p>
   <img src="docs/screenshots/wechat-chats-online.jpg" width="200" alt="Chat list with online indicator">
   <img src="docs/screenshots/wechat-chat-online.jpg" width="200" alt="Conversation with online status">
   <img src="docs/screenshots/wechat-contact-info.jpg" width="200" alt="Contact info">
-  <img src="docs/screenshots/wegram-chat.jpg" width="200" alt="We-gram conversation">
+  <img src="docs/screenshots/wegram-chat.jpg" width="200" alt="Veilgram conversation">
 </p>
 
 ---
@@ -34,7 +36,7 @@ Telegram-inspired look you can switch to in Settings and switch back from.
 | Offline delivery | Relays store encrypted envelopes for up to 30 days, plus a local outbox with retry |
 | Backup / restore | Friends, groups, identity and history come back after reinstalling and logging in (see [docs/BACKUP.md](docs/BACKUP.md)) |
 | App lock | PIN and biometrics, plus per-chat lock |
-| UI | Light and dark themes, two full interfaces (We-chat / We-gram), calm animations |
+| UI | Light and dark themes, two full interfaces (Veilchat / Veilgram), calm animations |
 
 ## Known limitations (read before trying it)
 
@@ -90,8 +92,8 @@ nostr-tools · @noble/ciphers, curves, hashes · fflate · Firebase Auth (JS SDK
 **You need your own Firebase project.** This repo contains no real keys.
 
 ```bash
-git clone https://github.com/zunawetsidsdiky-boop/We-Chat.git
-cd We-Chat
+git clone https://github.com/zunawetsidsdiky-boop/Veilchat.git
+cd Veilchat
 npm ci
 
 cp .env.example .env                                   # (Firebase Config): fill in your own values
@@ -123,13 +125,13 @@ For EAS builds, provide the `EXPO_PUBLIC_*` variables with `eas env:create` (or 
 
 ```
 src/
-  app/            expo-router screens (We-chat) + app/wegram, app/wg (We-gram interface)
+  app/            expo-router screens (Veilchat) + app/wegram, app/wg (Veilgram interface)
   p2p/            crypto envelope, protocol validation, relay transport, messaging engine, directory, invites
   backup/         snapshot, encryption codec, Firestore and relay backup, restore
   auth/           Firebase account adapters (web / native), app lock (PIN, biometrics)
   store/          zustand stores (chats, identity, settings), persisted to AsyncStorage
-  components/     We-chat UI components
-  wegram/         We-gram (Telegram-style) components, theme, chat list
+  components/     Veilchat UI components
+  wegram/         Veilgram (Telegram-style) components, theme, chat list
   motion/         shared animation kit (Reanimated shared values, no layout animations)
   theme/          design tokens, metrics, typography
 tests/            unit tests (crypto, protocol, groups, JWT, directory) + live-relay backup test
@@ -155,11 +157,11 @@ Issues and PRs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits and disclaimers
 
-- UI built from community Figma designs. The We-gram interface follows the *Telegram UI Screens (Community)*
+- UI built from community Figma designs. The Veilgram interface follows the *Telegram UI Screens (Community)*
   Figma file.
 - Fonts: Roboto and Poppins (Google Fonts, SIL Open Font License).
 - Cryptography: [`@noble`](https://paulmillr.com/noble/) libraries by Paul Miller. Relays: the public Nostr network.
-- **Not affiliated with, endorsed by, or connected to Tencent (WeChat) or Telegram.** "We-gram" is a visual
+- **Not affiliated with, endorsed by, or connected to Tencent (WeChat) or Telegram.** "Veilgram" is a visual
   homage, not an official client, and does not use Telegram's servers or protocol.
 
 ## License

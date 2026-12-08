@@ -1,5 +1,5 @@
 /**
- * Account sign-in for We-chat: Firebase Authentication with Email/Password and Google.
+ * Account sign-in for Veilchat: Firebase Authentication with Email/Password and Google.
  * Native builds use @react-native-firebase/auth (+ native Google Sign-In); the web preview uses
  * the firebase JS SDK. Both are behind this interface (see accountAdapter.ts / .native.ts).
  *

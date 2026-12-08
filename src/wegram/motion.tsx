@@ -1,5 +1,5 @@
 /**
- * We-gram motion kit — Telegram-style micro-animations: quick (≤ 320 ms), ease-out, purposeful.
+ * Veilgram motion kit — Telegram-style micro-animations: quick (≤ 320 ms), ease-out, purposeful.
  * No looping decoration except the typing indicator (it *is* the information). Reanimated honours the
  * system "reduce motion" setting for all of these.
  */

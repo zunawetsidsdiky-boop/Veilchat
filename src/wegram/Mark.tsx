@@ -1,4 +1,4 @@
-/** We-gram app mark: Telegram-blue disc with a paper plane (used on the switch card and hand-over screen). */
+/** Veilgram app mark: Telegram-blue disc with a paper plane (used on the switch card and hand-over screen). */
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { useSvgId } from '@/hooks/useSvgId';

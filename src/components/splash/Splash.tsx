@@ -79,7 +79,7 @@ export function LogoStage() {
     lift.set(withDelay(S.liftAt, withTiming(1, { duration: S.move, easing: ease })));
   }, [lift]);
   const markStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -S.lift * lift.value }] }));
-  const name = 'We-chat';
+  const name = 'Veilchat';
   const typedAt = S.type.at + name.length * S.type.perLetter;
   return (
     <View style={styles.center}>
@@ -206,7 +206,7 @@ export function WelcomeStage({ name }: { name?: string }) {
       </Rise>
       <View style={styles.wipe}>
         <Text variant="30/bold" color="textTitle" align="center" numberOfLines={1} accessibilityRole="header">
-          {name ?? 'We-chat'}
+          {name ?? 'Veilchat'}
         </Text>
         <Animated.View pointerEvents="none" style={[styles.cover, { backgroundColor: colors.bg }, coverStyle]} />
       </View>

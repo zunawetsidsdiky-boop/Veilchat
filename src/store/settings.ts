@@ -44,7 +44,7 @@ type SettingsState = {
   setSecurity: (patch: Partial<SettingsState['security']>) => void;
   setNotif: (patch: Partial<NotifPrefs>) => void;
   setPin: (hash: string, salt: string) => void;
-  /** Settings → "Switch to We-gram": which interface opens (same account, chats and data) */
+  /** Settings → "Switch to Veilgram": which interface opens (same account, chats and data) */
   appMode: AppMode;
   setAppMode: (m: AppMode) => void;
 };

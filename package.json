@@ -1,6 +1,6 @@
 {
-  "name": "we-chat",
-  "version": "1.4.3",
+  "name": "veilchat",
+  "version": "1.5.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/poppins": "^0.4.1",
@@ -77,5 +77,6 @@
   },
   "private": true,
   "description": "Experimental serverless P2P messenger (Expo / React Native) \u2014 encrypted envelopes over Nostr relays. Not audited.",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": "https://github.com/zunawetsidsdiky-boop/Veilchat.git"
 }

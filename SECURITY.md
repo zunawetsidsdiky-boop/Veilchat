@@ -1,6 +1,6 @@
 # Security
 
-> **We-chat is experimental and has not been audited.** This page describes exactly what the code does and
+> **Veilchat is experimental and has not been audited.** This page describes exactly what the code does and
 > does not protect, so you can judge it yourself. Please don't rely on it for anything sensitive.
 
 ## Reporting a vulnerability

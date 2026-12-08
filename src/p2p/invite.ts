@@ -1,7 +1,7 @@
 import { isPeerId } from '@/p2p/crypto';
 
 /**
- * Invite link: echat://add/<peerId>?n=<display name>.
+ * Invite link: veilchat://add/<peerId>?n=<display name>  (old echat:// links from We-chat ≤ 1.4.3 still work).
  * On the web build it is an https link to this same site (/add/<peerId>?n=…), so it can be opened
  * in any browser window — e.g. a second (private) window acting as the friend.
  */
@@ -9,7 +9,7 @@ export function inviteLink(peerId: string, name: string): string {
   const path = `add/${peerId}?n=${encodeURIComponent(name)}`;
   // web build only (React Native has no `document`)
   if (typeof document !== 'undefined' && typeof window !== 'undefined' && window.location?.origin?.startsWith('http')) return `${window.location.origin}/${path}`;
-  return `echat://${path}`;
+  return `veilchat://${path}`;
 }
 
 let pending: { peerId: string; name?: string } | null = null;
@@ -23,9 +23,9 @@ export function takePendingInvite(): { peerId: string; name?: string } | null {
   return v;
 }
 
-/** Accepts an invite link (echat:// or web https://…/add/…) or a bare 64-hex peer id anywhere in pasted text. */
+/** Accepts an invite link (veilchat://, legacy echat://, or web https://…/add/…) or a bare 64-hex peer id anywhere in pasted text. */
 export function parseInvite(text: string): { peerId: string; name?: string } | null {
-  const link = /(?:echat:\/\/|https?:\/\/[^\s/]+\/)add\/([0-9a-fA-F]{64})(?:\?n=([^\s&]*))?/.exec(text);
+  const link = /(?:(?:veilchat|echat):\/\/|https?:\/\/[^\s/]+\/)add\/([0-9a-fA-F]{64})(?:\?n=([^\s&]*))?/.exec(text);
   if (link) {
     const peerId = link[1].toLowerCase();
     if (!isPeerId(peerId)) return null;

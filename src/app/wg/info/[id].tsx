@@ -1,4 +1,4 @@
-/** We-gram contact / group profile (Telegram style). */
+/** Veilgram contact / group profile (Telegram style). */
 import * as Clipboard from 'expo-clipboard';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -76,7 +76,7 @@ export default function WegramInfo() {
         <Section i={0} style={styles.first}>
           {!group && chat.email ? <Row label={chat.email} subtitle="email" onPress={() => void Clipboard.setStringAsync(chat.email ?? '')} a11y={`Email ${chat.email}. Copy`} /> : null}
           {!group && chat.phone ? <Row label={chat.phone} subtitle="mobile" /> : null}
-          <Row label={`${chat.id.slice(0, 10)}…${chat.id.slice(-6)}`} subtitle={group ? 'group id' : 'We-gram ID · tap to copy'} onPress={() => void Clipboard.setStringAsync(chat.id).then(() => notice('Copied', 'The ID was copied to the clipboard.'))} last />
+          <Row label={`${chat.id.slice(0, 10)}…${chat.id.slice(-6)}`} subtitle={group ? 'group id' : 'Veilgram ID · tap to copy'} onPress={() => void Clipboard.setStringAsync(chat.id).then(() => notice('Copied', 'The ID was copied to the clipboard.'))} last />
         </Section>
 
         {group ? (

@@ -1,5 +1,5 @@
 /**
- * Shared calm motion kit (We-chat + We-gram). Everything here is driven by shared values + animated
+ * Shared calm motion kit (Veilchat + Veilgram). Everything here is driven by shared values + animated
  * styles — never Reanimated layout `entering`, which (a) flashes for a frame on some Android builds and
  * (b) breaks list measurement on web. Short (≤ 340 ms), ease-out, no loops, no bounce.
  */

@@ -18,7 +18,7 @@ export type Snapshot = {
   avatarData?: string;
   chats: ChatPreview[];
   messages: Record<string, Message[]>;
-  /** We-gram: Saved Messages + chat-list organisation (optional — older backups have none) */
+  /** Veilgram: Saved Messages + chat-list organisation (optional — older backups have none) */
   wegram?: { saved: { id: string; text: string; ts: number; forwardedFrom?: string }[]; pinned: string[]; archived: string[] };
 };
 

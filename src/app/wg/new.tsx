@@ -87,7 +87,7 @@ export default function WegramNewMessage() {
               ))
             ) : (
               <Rise dy={6}>
-                <Row label="No We-gram user with this email" subtitle="Ask them to sign up, or send your invite link." last />
+                <Row label="No Veilgram user with this email" subtitle="Ask them to sign up, or send your invite link." last />
               </Rise>
             )}
           </Section>

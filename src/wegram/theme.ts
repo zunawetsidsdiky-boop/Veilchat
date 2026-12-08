@@ -1,5 +1,5 @@
 /**
- * We-gram — Telegram-style colour roles.
+ * Veilgram — Telegram-style colour roles.
  *
  * Source: Figma "Telegram UI Screens (Community)" iexDFkQQPs95e4N2yPcFnN (page 0:3506), measured from
  * exported frames: Classic theme (light, accent #007AFF, switch #77D572) and Dark theme (bg #000000,

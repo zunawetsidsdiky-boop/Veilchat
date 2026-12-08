@@ -2,7 +2,7 @@ import { router, type Href } from 'expo-router';
 
 import { useSettings, type AppMode } from '@/store/settings';
 
-/** Chat list of the interface the user picked (Settings → Switch to We-gram / We-chat). */
+/** Chat list of the interface the user picked (Settings → Switch to Veilgram / Veilchat). */
 export function chatsHome(): '/chats' | '/wegram/chats' {
   return useSettings.getState().appMode === 'wegram' ? '/wegram/chats' : '/chats';
 }

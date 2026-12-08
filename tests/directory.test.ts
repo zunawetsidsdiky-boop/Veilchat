@@ -4,7 +4,7 @@ process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID = 'test-project';
 
 async function main() {
   const { proofValid, proofStatus, emailTag } = await import('../src/p2p/directory');
-  const { parseInvite } = await import('../src/p2p/invite');
+  const { parseInvite, inviteLink } = await import('../src/p2p/invite');
   let fail = 0;
   const t = (n: string, c: boolean) => {
     if (!c) fail++;
@@ -26,7 +26,9 @@ async function main() {
   t('unverified stale proof still rejected', proofStatus({ ...base, email_verified: false }, 'john.lennon@example.com', iat + 3700) === null);
   const { keysFromSecretHex } = await import('../src/p2p/crypto');
   const pk = Buffer.from(keysFromSecretHex('11'.repeat(32)).edPublic).toString('hex');
-  t('invite: echat:// link', parseInvite(`echat://add/${pk}?n=Ann%20B`)?.name === 'Ann B');
+  t('invite: legacy echat:// link', parseInvite(`echat://add/${pk}?n=Ann%20B`)?.name === 'Ann B');
+  t('invite: veilchat:// link', parseInvite(`veilchat://add/${pk}?n=Ann%20B`)?.name === 'Ann B');
+  t('invite: makes veilchat:// links', inviteLink(pk, 'Ann').startsWith('veilchat://add/'));
   t('invite: web https link', parseInvite(`Chat with me https://8081-x.e2b.app/add/${pk}?n=Ann`)?.peerId === pk);
   t('invite: bare id', parseInvite(pk.toUpperCase())?.peerId === pk);
   t('invite: garbage rejected', parseInvite('https://x.com/add/123') === null);

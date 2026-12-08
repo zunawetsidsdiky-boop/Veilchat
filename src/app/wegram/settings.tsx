@@ -58,7 +58,7 @@ export default function WegramSettings() {
         key: 'help',
         rows: [
           { label: 'Ask a Question', tile: { name: 'question', color: TILE.orange }, chevron: true, onPress: () => router.push('/help') },
-          { label: 'We-gram FAQ', tile: { name: 'info', color: TILE.cyan }, chevron: true, onPress: () => router.push('/help') },
+          { label: 'Veilgram FAQ', tile: { name: 'info', color: TILE.cyan }, chevron: true, onPress: () => router.push('/help') },
           { label: 'Terms of Service', tile: { name: 'lock', color: TILE.indigo }, chevron: true, onPress: () => router.push('/terms') },
         ],
       },
@@ -90,7 +90,7 @@ export default function WegramSettings() {
         ) : null}
         {!qq ? (
           <Rise i={1}>
-            <Section footer="Same account, chats and contacts — just the classic We-chat look. You can come back any time.">
+            <Section footer="Same account, chats and contacts — just the classic Veilchat look. You can come back any time.">
               <SwitchToWechatCard />
             </Section>
           </Rise>
@@ -115,7 +115,7 @@ export default function WegramSettings() {
             />
           </Section>
         ) : null}
-        <Text style={[styles.footer, { color: c.textSecondary }]}>{`We-gram for Android v${VERSION}\nMade by Zunawet`}</Text>
+        <Text style={[styles.footer, { color: c.textSecondary }]}>{`Veilgram for Android v${VERSION}\nMade by Zunawet`}</Text>
       </ScrollView>
     </Screen>
   );

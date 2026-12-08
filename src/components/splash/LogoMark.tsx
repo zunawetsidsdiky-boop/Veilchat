@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
 /**
- * The We-chat mark redrawn as vectors (matches logo-mark@3x within anti-aliasing) so each bubble can
+ * The Veilchat mark redrawn as vectors (matches logo-mark@3x within anti-aliasing) so each bubble can
  * move on its own. Box 170 × 146.2 — same as the native splash image.
  */
 export const MARK = { w: 170, h: 146.2 } as const;

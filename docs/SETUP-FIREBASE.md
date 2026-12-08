@@ -1,6 +1,6 @@
 # Firebase setup (sign-in + optional cloud backup)
 
-We-chat uses Firebase **only** for accounts (email/password and Google sign-in) and, optionally, an
+Veilchat uses Firebase **only** for accounts (email/password and Google sign-in) and, optionally, an
 encrypted cloud backup. Messages never go through Firebase. You need your own Firebase project to build
 the app; none of the original project's config is in this repository.
 
@@ -29,7 +29,7 @@ settings and the Firestore rules below, not from hiding these values. Keep them 
 is git-ignored.
 
 ## 3. Android config → `google-services.json`
-**Project settings → Your apps → Add app → Android**. Use package `com.echat.p2p`, or your own package
+**Project settings → Your apps → Add app → Android**. Use package `com.veilchat.app`, or your own package
 (then change `android.package` in `app.json`). Download `google-services.json` into the project root.
 It is git-ignored; `google-services.example.json` shows the expected shape.
 

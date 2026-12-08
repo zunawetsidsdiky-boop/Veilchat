@@ -1,5 +1,5 @@
 /**
- * E-Chat v1 envelope — see docs/PROTOCOL.md.
+ * Veilchat v1 envelope (wire labels keep the original "echat/v1/…" strings) — see docs/PROTOCOL.md.
  *
  *  outer  = ephPub(32) ‖ nonce(24) ‖ XChaCha20-Poly1305(k_seal, innerJSON)
  *           k_seal = HKDF-SHA256(X25519(eph, R_box), salt = ephPub ‖ R_box, info = "echat/v1/seal")

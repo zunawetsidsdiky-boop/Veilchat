@@ -13,17 +13,9 @@ export const brand = {
     light: require('../../assets/figma/brand/logo-mark-light.png'),
     dark: require('../../assets/figma/brand/logo-mark-dark.png'),
   } satisfies Themed,
-  logoFull: {
-    light: require('../../assets/figma/brand/logo-full-light.png'),
-    dark: require('../../assets/figma/brand/logo-full-dark.png'),
-  } satisfies Themed,
   chatRound: {
     light: require('../../assets/figma/brand/chat-round-light.png'),
     dark: require('../../assets/figma/brand/chat-round-dark.png'),
-  } satisfies Themed,
-  logoHeader: {
-    light: require('../../assets/figma/brand/logo-header-light.png'),
-    dark: require('../../assets/figma/brand/logo-header-dark.png'),
   } satisfies Themed,
 };
 

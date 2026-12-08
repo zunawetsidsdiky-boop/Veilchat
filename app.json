@@ -1,15 +1,16 @@
 {
   "expo": {
-    "name": "We-chat",
-    "slug": "echat",
-    "version": "1.4.3",
+    "name": "Veilchat",
+    "slug": "veilchat",
+    "version": "1.5.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "echat",
+    "scheme": [
+      "veilchat",
+      "echat"
+    ],
     "userInterfaceStyle": "automatic",
-    "ios": {
-      "icon": "./assets/expo.icon"
-    },
+    "ios": {},
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
@@ -18,9 +19,9 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.echat.p2p",
+      "package": "com.veilchat.app",
       "googleServicesFile": "./google-services.json",
-      "versionCode": 19,
+      "versionCode": 20,
       "permissions": []
     },
     "web": {
@@ -62,7 +63,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "We-chat uses your photos to set your profile picture.",
+          "photosPermission": "Veilchat uses your photos to set your profile picture.",
           "cameraPermission": false,
           "microphonePermission": false
         }
@@ -70,7 +71,7 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "We-chat uses Face ID to unlock the app."
+          "faceIDPermission": "Veilchat uses Face ID to unlock the app."
         }
       ]
     ],
