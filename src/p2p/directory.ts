@@ -43,6 +43,25 @@ export const EXPIRED_PROOF_WINDOW_S = 14 * 24 * 3600;
 const SKEW_S = 60;
 
 export type DirectoryHit = { peerId: string; name: string; email: string; verified: boolean };
+/** a hit plus the issue time of the proof that backs it */
+export type RankedHit = DirectoryHit & { iat: number };
+
+/**
+ * Keep only the account's CURRENT identity.
+ *
+ * Every fresh install that doesn't restore a backup creates a new identity, and each one leaves its own
+ * listing for the same email on the relays — so one person could show up many times, with the old
+ * entries pointing at keys nobody reads any more. Each listing's proof is a Firebase ID token for that
+ * account; the identity holding the newest token (highest `iat`) is the one still signing in, so it wins.
+ * Verified listings beat unverified ones. If several peers carry the very same newest token, a proof was
+ * copied (see SECURITY.md) and we can't tell who is real, so all of them are returned.
+ */
+export function pickCurrent(hits: RankedHit[]): DirectoryHit[] {
+  const pool = hits.some((h) => h.verified) ? hits.filter((h) => h.verified) : hits;
+  if (!pool.length) return [];
+  const newest = Math.max(...pool.map((h) => h.iat));
+  return pool.filter((h) => h.iat === newest).map(({ iat: _iat, ...h }) => h);
+}
 
 export function emailTag(email: string): string {
   const e = normalizeEmail(email);
@@ -86,22 +105,24 @@ export async function lookupEmail(address: string): Promise<DirectoryHit[]> {
   try {
     const events = await pool.querySync([...RELAYS], { kinds: [KIND_APP_DATA], '#d': [emailTag(email)] }, { maxWait: LOOKUP_WAIT_MS });
     const keys = await googleKeys();
-    const hits = new Map<string, DirectoryHit>();
+    const hits = new Map<string, RankedHit>();
     for (const ev of events) {
       try {
         const c = JSON.parse(ev.content) as { v?: number; peer?: string; name?: string; proof?: string };
         if (c.v !== 1 || !c.peer || !isPeerId(c.peer) || typeof c.proof !== 'string') continue;
-        const st = proofStatus(verifyRs256(c.proof, keys), email, ev.created_at);
+        const claims = verifyRs256(c.proof, keys);
+        const st = proofStatus(claims, email, ev.created_at);
         if (!st) continue;
+        const iat = typeof claims?.iat === 'number' ? claims.iat : 0;
+        // one peer may appear on several relays with different versions — keep its newest proof
         const prev = hits.get(c.peer);
-        if (prev && prev.verified && !st.verified) continue;
-        hits.set(c.peer, { peerId: c.peer, name: (c.name ?? email).slice(0, 64), email, verified: st.verified });
+        if (prev && (prev.iat > iat || (prev.verified && !st.verified))) continue;
+        hits.set(c.peer, { peerId: c.peer, name: (c.name ?? email).slice(0, 64), email, verified: st.verified, iat });
       } catch {
         /* malformed listing — ignore */
       }
     }
-    const all = [...hits.values()];
-    return all.some((h) => h.verified) ? all.filter((h) => h.verified) : all;
+    return pickCurrent([...hits.values()]);
   } finally {
     pool.close([...RELAYS]);
   }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.2
+- **Fixed: the same person showing up many times in email search.** Every fresh install that didn't restore a
+  backup created a new identity, and each one left its own listing for the same email. Search now shows only
+  the account's current identity (the one with the newest sign-in proof). Verified still beats unverified; if
+  two keys carry the very same proof (a copied proof), both are shown.
+
 ## 1.5.1
 - **Security fix: the email directory no longer publishes a live sign-in token.** The app holds the Firebase ID
   token on the device and publishes it only after it has expired, so a listing can't be used to access the

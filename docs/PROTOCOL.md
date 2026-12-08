@@ -78,7 +78,10 @@ start, and per chat for **Protected Chat** (once per session).
    (`echat.directory.heldProof`), publishes it once expired, then holds the next one. Listings from ≤ 1.4.3
    (`iat − 60 ≤ created_at ≤ iat + 3600`) are still accepted. A new account is therefore findable about an hour
    after its first sign-in. Checked on sign-in, on every app start and every 10 minutes. Exact full-address match
-   only (prefix search would need a server). Known limitation: the proof isn't bound to the listing key, so a
+   only (prefix search would need a server). **Since 1.5.2 only the current identity is returned:** among the
+   valid listings for an address (verified ones first), the peer whose proof has the newest `iat` wins, which
+   hides identities left behind by reinstalls; ties (the same token under several keys) return all of them.
+   Known limitation: the proof isn't bound to the listing key, so a
    copied proof can be replayed by another key → both listings shown. Tests: `tests/directory.test.ts`.
 
 ## Sign-in (since 1.1.0)

@@ -3,7 +3,7 @@ process.env.EXPO_PUBLIC_FIREBASE_API_KEY = 'test-key';
 process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID = 'test-project';
 
 async function main() {
-  const { proofValid, proofStatus, emailTag, publishableIn, EXPIRED_PROOF_WINDOW_S } = await import('../src/p2p/directory');
+  const { proofValid, proofStatus, emailTag, publishableIn, EXPIRED_PROOF_WINDOW_S, pickCurrent } = await import('../src/p2p/directory');
   const { parseInvite, inviteLink } = await import('../src/p2p/invite');
   let fail = 0;
   const t = (n: string, c: boolean) => {
@@ -39,6 +39,17 @@ async function main() {
   t('expired token is publishable', publishableIn(jwt({ iat: now - 4000, exp: now - 400 }), now) === 0);
   t('too-old token is never publishable', publishableIn(jwt({ iat: now - 30 * 86400, exp: now - 30 * 86400 + 3600 }), now) === null);
   t('garbage token is never publishable', publishableIn('not-a-jwt', now) === null);
+  // one person, many old identities (reinstalls without a restore) → only the current one is shown
+  const h = (peer: string, iat: number, verified = true) => ({ peerId: peer.repeat(64), name: 'Z', email: 'z@x.com', verified, iat });
+  const six = [h('1', 100), h('2', 200), h('3', 600), h('4', 300), h('5', 500), h('6', 400)];
+  const cur = pickCurrent(six);
+  t('six identities collapse to one', cur.length === 1);
+  t('the identity with the newest proof wins', cur[0]?.peerId === '3'.repeat(64));
+  t('result has no iat field', cur[0] !== undefined && !('iat' in cur[0]));
+  t('verified beats a newer unverified', pickCurrent([h('a', 100, true), h('b', 900, false)])[0]?.peerId === 'a'.repeat(64));
+  t('unverified only: newest wins', pickCurrent([h('a', 100, false), h('b', 900, false)]).map((x) => x.peerId).join() === 'b'.repeat(64));
+  t('copied proof (same newest token) shows both', pickCurrent([h('a', 700), h('b', 700), h('c', 100)]).length === 2);
+  t('empty stays empty', pickCurrent([]).length === 0);
   const { keysFromSecretHex } = await import('../src/p2p/crypto');
   const pk = Buffer.from(keysFromSecretHex('11'.repeat(32)).edPublic).toString('hex');
   t('invite: legacy echat:// link', parseInvite(`echat://add/${pk}?n=Ann%20B`)?.name === 'Ann B');

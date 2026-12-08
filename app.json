@@ -2,7 +2,7 @@
   "expo": {
     "name": "Veilchat",
     "slug": "veilchat",
-    "version": "1.5.1",
+    "version": "1.5.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": [
@@ -21,7 +21,7 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.veilchat.app",
       "googleServicesFile": "./google-services.json",
-      "versionCode": 21,
+      "versionCode": 22,
       "permissions": []
     },
     "web": {
