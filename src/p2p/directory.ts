@@ -1,0 +1,116 @@
+/**
+ * Email → peer directory on public Nostr relays (NIP-78, kind 30078, parameterized replaceable).
+ *
+ *   d       = "echat/v1/email/" + sha256("echat/v1/email|" + lower-cased email)
+ *   content = { v: 1, peer: <Ed25519 hex>, name, proof: <Firebase ID token> }
+ *   author  = secp256k1 key derived from the identity secret (HKDF) → re-publishing replaces.
+ *
+ * A listing is accepted only if `proof` is a Google-signed Firebase ID token for OUR project whose
+ * `email` equals the searched address. Firebase allows one account per address, so the token proves
+ * the lister owns that account. `email_verified` (Google accounts, or password accounts after the
+ * emailed link) is surfaced as `verified`; when a verified listing exists for an address, unverified
+ * ones are dropped, so a squatter can never shadow the real owner once they verify. Hashing hides addresses from casual relay
+ * browsing but, as with any contact-discovery scheme, a known address can be checked.
+ * Lookup is exact-match on a full address (prefix search is impossible without a server).
+ */
+import { hkdf } from '@noble/hashes/hkdf.js';
+import { sha256 } from '@noble/hashes/sha2.js';
+import { bytesToHex, hexToBytes, utf8ToBytes } from '@noble/hashes/utils.js';
+import { SimplePool } from 'nostr-tools/pool';
+import { finalizeEvent } from 'nostr-tools/pure';
+
+import { firebaseConfig, firebaseConfigured } from '@/auth/config';
+import { normalizeEmail } from '@/utils/email';
+import { isPeerId } from '@/p2p/crypto';
+import { verifyRs256, type Jwk } from '@/p2p/jwt';
+import { RELAYS } from '@/p2p/relays';
+
+const KIND_APP_DATA = 30078;
+const JWKS_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+const LOOKUP_WAIT_MS = 4000;
+/** listing must be published within the token's validity window (Firebase tokens live 1 h) */
+const PROOF_WINDOW_S = 3600;
+
+export type DirectoryHit = { peerId: string; name: string; email: string; verified: boolean };
+
+export function emailTag(email: string): string {
+  const e = normalizeEmail(email);
+  return `echat/v1/email/${bytesToHex(sha256(utf8ToBytes(`echat/v1/email|${e}`)))}`;
+}
+
+let jwksCache: { at: number; keys: Jwk[] } | null = null;
+async function googleKeys(): Promise<Jwk[]> {
+  if (jwksCache && Date.now() - jwksCache.at < 3_600_000) return jwksCache.keys;
+  const res = await fetch(JWKS_URL);
+  const body = (await res.json()) as { keys?: Jwk[] };
+  jwksCache = { at: Date.now(), keys: body.keys ?? [] };
+  return jwksCache.keys;
+}
+
+/** null = invalid proof; otherwise whether the address is verified */
+export function proofStatus(claims: Record<string, unknown> | null, email: string, createdAt: number): { verified: boolean } | null {
+  if (!claims || !firebaseConfigured()) return null;
+  const iat = typeof claims.iat === 'number' ? claims.iat : 0;
+  const ok =
+    claims.iss === `https://securetoken.google.com/${firebaseConfig.projectId}` &&
+    claims.aud === firebaseConfig.projectId &&
+    typeof claims.email === 'string' &&
+    normalizeEmail(claims.email) === normalizeEmail(email) &&
+    createdAt >= iat - 60 &&
+    createdAt <= iat + PROOF_WINDOW_S;
+  return ok ? { verified: claims.email_verified === true } : null;
+}
+
+/** verified-only check (kept for callers/tests that need a strict answer) */
+export function proofValid(claims: Record<string, unknown> | null, email: string, createdAt: number): boolean {
+  return proofStatus(claims, email, createdAt)?.verified === true;
+}
+
+export async function lookupEmail(address: string): Promise<DirectoryHit[]> {
+  if (!firebaseConfigured()) return [];
+  const email = normalizeEmail(address);
+  const pool = new SimplePool();
+  try {
+    const events = await pool.querySync([...RELAYS], { kinds: [KIND_APP_DATA], '#d': [emailTag(email)] }, { maxWait: LOOKUP_WAIT_MS });
+    const keys = await googleKeys();
+    const hits = new Map<string, DirectoryHit>();
+    for (const ev of events) {
+      try {
+        const c = JSON.parse(ev.content) as { v?: number; peer?: string; name?: string; proof?: string };
+        if (c.v !== 1 || !c.peer || !isPeerId(c.peer) || typeof c.proof !== 'string') continue;
+        const st = proofStatus(verifyRs256(c.proof, keys), email, ev.created_at);
+        if (!st) continue;
+        const prev = hits.get(c.peer);
+        if (prev && prev.verified && !st.verified) continue;
+        hits.set(c.peer, { peerId: c.peer, name: (c.name ?? email).slice(0, 64), email, verified: st.verified });
+      } catch {
+        /* malformed listing — ignore */
+      }
+    }
+    const all = [...hits.values()];
+    return all.some((h) => h.verified) ? all.filter((h) => h.verified) : all;
+  } finally {
+    pool.close([...RELAYS]);
+  }
+}
+
+/** Publish our listing. Only call with a real, fresh Firebase ID token for `email`. */
+export async function publishListing(secretHex: string, peerId: string, name: string, email: string, idToken: string): Promise<boolean> {
+  const sk = hkdf(sha256, hexToBytes(secretHex), undefined, utf8ToBytes('echat/v1/nostr-directory'), 32);
+  const ev = finalizeEvent(
+    {
+      kind: KIND_APP_DATA,
+      created_at: Math.floor(Date.now() / 1000),
+      tags: [['d', emailTag(email)]],
+      content: JSON.stringify({ v: 1, peer: peerId, name, proof: idToken }),
+    },
+    sk,
+  );
+  const pool = new SimplePool();
+  try {
+    const r = await Promise.allSettled(pool.publish([...RELAYS], ev));
+    return r.some((x) => x.status === 'fulfilled');
+  } finally {
+    pool.close([...RELAYS]);
+  }
+}

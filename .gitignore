@@ -1,0 +1,45 @@
+# dependencies
+node_modules/
+
+# Expo / build output
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.test-out/
+*.tsbuildinfo
+.metro-health-check*
+
+# generated native projects (run `npx expo prebuild`)
+/ios
+/android
+.kotlin/
+*.orig.*
+
+# ---- SECRETS — never commit ----
+.env
+.env.*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+credentials.json
+credentials/
+.secrets/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# release artifacts
+*.apk
+*.aab
+release/
+
+# logs / OS
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
